@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: sekolah_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: website_sekolah
+      POSTGRES_USER: django
+      POSTGRES_PASSWORD: ganti_password_ini
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U django -d website_sekolah"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
