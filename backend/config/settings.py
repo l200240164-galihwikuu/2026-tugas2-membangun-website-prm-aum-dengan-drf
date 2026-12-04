@@ -42,7 +42,11 @@ INSTALLED_APPS = [
     'corsheaders',
     'drf_spectacular',
 
-    'organisasi',
+    'profil_sekolah',
+    'berita',
+    'akademik',
+    'kontak',
+
 ]
 
 MIDDLEWARE = [

@@ -8,8 +8,18 @@ from drf_spectacular.views import (
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # API Organisasi
-    path('api/', include('organisasi.urls')),
+    # API Profil Sekolah
+    path('api/sekolah/',
+         include('profil_sekolah.urls')),
+
+    # API Berita
+    path('api/berita/', include('berita.urls')),
+
+    # API Akademik
+    path('api/akademik/', include('akademik.urls')),
+
+    # API Kontak
+    path('api/kontak/', include('kontak.urls')),
 
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
