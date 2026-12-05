@@ -17,6 +17,12 @@ class ProfilSekolah(models.Model):
         null=True,
     )
 
+    background_hero = models.ImageField(
+        upload_to='sekolah/hero/',
+        blank=True,
+        null=True,
+    )
+
     alamat = models.TextField(blank=True)
     email = models.EmailField(blank=True)
     nomor_telepon = models.CharField(max_length=20, blank=True)

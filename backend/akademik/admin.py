@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Guru, Ekstrakurikuler
+from .models import Guru, Ekstrakurikuler, Fasilitas
 
 
 @admin.register(Guru)
@@ -28,3 +28,17 @@ class EkstrakurikulerAdmin(admin.ModelAdmin):
     list_filter = ('aktif',)
     search_fields = ('nama', 'pembina')
     list_editable = ('aktif',)
+
+
+@admin.register(Fasilitas)
+class FasilitasAdmin(admin.ModelAdmin):
+    list_display = (
+        'nama',
+        'aktif',
+        'urutan',
+    )
+
+    list_filter = ('aktif',)
+    search_fields = ('nama',)
+    list_editable = ('aktif', 'urutan')
+    prepopulated_fields = {'slug': ('nama',)}

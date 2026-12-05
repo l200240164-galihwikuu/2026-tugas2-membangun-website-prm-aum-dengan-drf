@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 class Guru(models.Model):
@@ -41,6 +42,33 @@ class Ekstrakurikuler(models.Model):
         ordering = ['nama']
         verbose_name = 'Ekstrakurikuler'
         verbose_name_plural = 'Data Ekstrakurikuler'
+
+    def __str__(self):
+        return self.nama
+
+
+class Fasilitas(models.Model):
+    nama = models.CharField(max_length=150)
+    slug = models.SlugField(max_length=220, unique=True, blank=True, null=True)
+    gambar = models.ImageField(
+        upload_to='fasilitas/',
+        blank=True,
+        null=True
+    )
+    deskripsi = models.TextField(blank=True)
+    aktif = models.BooleanField(default=True)
+    urutan = models.PositiveIntegerField(default=0)
+    dibuat_pada = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['urutan', 'nama']
+        verbose_name = 'Fasilitas'
+        verbose_name_plural = 'Data Fasilitas'
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.nama)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nama
