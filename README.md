@@ -101,17 +101,13 @@ pip install django djangorestframework psycopg2-binary python-dotenv corsheaders
 
 #### b. Konfigurasi environment
 
-File `backend/.env` sudah tersedia dengan isian default:
+Salin file contoh environment lalu sesuaikan:
 
-```
-DB_NAME=website_sekolah
-DB_USER=django
-DB_PASSWORD=ganti_password_ini
-DB_HOST=127.0.0.1
-DB_PORT=5434
+```bash
+cp .env.example .env
 ```
 
-Sesuaikan jika diperlukan.
+Isi default `backend/.env`:
 
 #### c. Jalankan migrasi database
 
@@ -153,13 +149,13 @@ npm install
 
 #### b. Konfigurasi environment
 
-File `frontend/.env.local` sudah tersedia:
+Salin file contoh environment lalu sesuaikan:
 
-```
-NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api
+```bash
+cp .env.example .env.local
 ```
 
-Pastikan URL sesuai dengan alamat backend Django.
+Isi default `frontend/.env.local`:
 
 #### c. Jalankan server development Next.js
 
