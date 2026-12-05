@@ -1,6 +1,6 @@
-# Website PRM Gemolong
+# Website Sekolah Muhammadiyah
 
-Website resmi Pimpinan Ranting Muhammadiyah Gemolong (SMA Muhammadiyah 2 Gemolong) berbasis Django REST Framework (backend) dan Next.js 16 (frontend).
+Website resmi sekolah Muhammadiyah berbasis Django REST Framework (backend) dan Next.js 16 (frontend).
 
 ## Teknologi
 
